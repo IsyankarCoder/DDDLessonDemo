@@ -1,4 +1,5 @@
 ﻿using DDDLesson.HR.Domain.Abstraction;
+using DDDLesson.HR.Domain.Common;
 using DDDLesson.HR.Domain.Employee.Events;
 using System;
 using System.Collections.Generic;
@@ -6,14 +7,14 @@ using System.Text;
 
 namespace DDDLesson.HR.Domain.Employee
 {
-    public class Employee
+    public  sealed class Employee
         : Entity
     {
         public Guid DepartmentId { get; private set; }
 
         /*Value Objects*/
-        public Text FirstName { get; private set; }
-        public Text LastName { get; private set; }
+        public FirstName FirstName { get; private set; }
+        public LastName LastName { get; private set; }
         public EmailAddress EmailAddress { get; private set; }
         public PhoneNumber PhoneNumber { get; private set; }
 
@@ -21,15 +22,21 @@ namespace DDDLesson.HR.Domain.Employee
         public DateTime HireDate { get; private set; }
         public Salary Salary { get; private set; } 
 
+        public EmployeeRole EmployeeRole { get; private set; }
+            
+        public EducationLevel EducationLevel { get; private set; }
+
         /*Factory Method Pattern*/
         public static Employee Create(Guid id,
-                                       Text firstName,
-                                       Text lastName,
+                                       FirstName firstName,
+                                       LastName lastName,
                                        EmailAddress emailAddress,
                                        PhoneNumber phoneNumber,
                                        DateTime dateOfBirth,
                                        DateTime hireDate,
-                                       Salary salary)
+                                       Salary salary,
+                                       EmployeeRole employeeRole,
+                                       EducationLevel educationLevel)
         {
             var employee = new Employee(Guid.NewGuid(),
                                         firstName,
@@ -39,20 +46,24 @@ namespace DDDLesson.HR.Domain.Employee
                                         phoneNumber,
                                         dateOfBirth,
                                         hireDate,
-                                        salary);
+                                        salary,
+                                        employeeRole,
+                                        educationLevel);
             
             employee.RaiseDomainEvents(new EmployeeCreatedEvent(employee));
             return employee;
         }
         private Employee(Guid id,
-                        Text firstName,
-                        Text lastName,
+                        FirstName firstName,
+                        LastName lastName,
                         Guid departmentId,
                         EmailAddress emailAddress,
                         PhoneNumber phoneNumber,
                         DateTime dateOfBirth,
                         DateTime hireDate,
-                        Salary salary
+                        Salary salary,
+                        EmployeeRole employeeRole,
+                        EducationLevel educationLevel
                         )
             : base(id)
         {
@@ -65,6 +76,8 @@ namespace DDDLesson.HR.Domain.Employee
             Salary = salary;
             DateOfBirth = dateOfBirth;
             HireDate = hireDate;
+            EmployeeRole = employeeRole;
+            EducationLevel = educationLevel;
         }
     }
 }

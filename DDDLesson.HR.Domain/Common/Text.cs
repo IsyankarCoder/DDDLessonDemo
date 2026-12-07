@@ -1,16 +1,18 @@
-﻿using System;
+﻿using Ardalis.GuardClauses;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace DDDLesson.HR.Domain.Employee
+namespace DDDLesson.HR.Domain.Common
 {
     public record Text
     {
         public string Value { get; }
 
-        public Text(string value)
+        public Text(string value, int minLength = 1, int maxLength = 100)
         {
-            //Guardı nı al 
+            Guard.Against.NullOrWhiteSpace(value, nameof(value));
+            Guard.Against.OutOfRange(value.Length, nameof(value), minLength, maxLength);
             Value = value;
         }
 
