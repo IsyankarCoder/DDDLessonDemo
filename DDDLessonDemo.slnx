@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="DDDLesson.HR.Domain/DDDLesson.HR.Domain.csproj" />
+    <Project Path="DDDLesson.HR.Host/DDDLesson.HR.Host.csproj" Id="42c66644-bc83-441c-b035-1c17c5b73402" />
+  </Folder>
+</Solution>
