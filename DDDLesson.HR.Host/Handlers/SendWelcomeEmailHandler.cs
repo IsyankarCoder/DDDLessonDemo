@@ -19,7 +19,7 @@ namespace DDDLesson.HR.Host.Handlers
         {
             var employee = notification.Employee;
 
-            await _emailService.SendAsync(employee.EmailAddress, "Welcome!", $"Hello moruk {employee.FirstName}");
+            await _emailService.SendAsync(employee.EmailAddress, "Welcome!", $"Hello moruk {employee.FirstName} sana bu ga da mayiş {employee.Salary}");
         }
     }
 }

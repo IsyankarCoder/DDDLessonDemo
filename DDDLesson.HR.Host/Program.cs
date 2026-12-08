@@ -4,6 +4,7 @@ using MediatR;
 using DDDLesson.HR.Host.Services; 
 using DDDLesson.HR.Domain.Employee;
 using DDDLesson.HR.Domain.Common;
+using DDDLesson.HR.Domain.Employee.Services;
 
 namespace DDDLesson.HR.Host
 {
@@ -14,13 +15,17 @@ namespace DDDLesson.HR.Host
             var services = new ServiceCollection();
 
             services.AddLogging();
+            services.AddScoped<IBaseSalaryCalculator, BaseSalaryCalculator>();
             services.AddMediatR(cfg =>
                 cfg.RegisterServicesFromAssembly(typeof(SendWelcomeEmailHandler).Assembly));
             services.AddScoped<IEmailService, FakeEmailService>();
-
+            
+           
 
             var serviceProvider = services.BuildServiceProvider();
             var mediator = serviceProvider.GetRequiredService<IMediator>();
+            var serviceCalculator = serviceProvider.GetRequiredService<IBaseSalaryCalculator>();
+            var educationLevel = EducationLevel.Master;
 
 
             //Employee create
@@ -32,9 +37,9 @@ namespace DDDLesson.HR.Host
                                            new PhoneNumber("123456"),
                                            new DateTime(1980, 4, 7),
                                            DateTime.UtcNow,
-                                           new Salary(50000, "USD"),
                                            EmployeeRole.Developer,
-                                           EducationLevel.Master);
+                                           EducationLevel.Master,
+                                           serviceCalculator);
 
             foreach (var domainEvent in employee.GetDomainEvents())
             {

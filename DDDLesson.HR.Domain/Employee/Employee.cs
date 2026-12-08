@@ -1,6 +1,8 @@
-﻿using DDDLesson.HR.Domain.Abstraction;
+﻿using Ardalis.GuardClauses;
+using DDDLesson.HR.Domain.Abstraction;
 using DDDLesson.HR.Domain.Common;
 using DDDLesson.HR.Domain.Employee.Events;
+using DDDLesson.HR.Domain.Employee.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -33,11 +35,15 @@ namespace DDDLesson.HR.Domain.Employee
                                        EmailAddress emailAddress,
                                        PhoneNumber phoneNumber,
                                        DateTime dateOfBirth,
-                                       DateTime hireDate,
-                                       Salary salary,
+                                       DateTime hireDate, 
                                        EmployeeRole employeeRole,
-                                       EducationLevel educationLevel)
+                                       EducationLevel educationLevel,
+                                       IBaseSalaryCalculator baseSalaryCalculator
+                                       )
         {
+
+            Guard.Against.Null(baseSalaryCalculator, nameof(baseSalaryCalculator));
+            var salary = baseSalaryCalculator.Calculate(5, educationLevel);
             var employee = new Employee(Guid.NewGuid(),
                                         firstName,
                                         lastName,
@@ -49,6 +55,7 @@ namespace DDDLesson.HR.Domain.Employee
                                         salary,
                                         employeeRole,
                                         educationLevel);
+                                        
             
             employee.RaiseDomainEvents(new EmployeeCreatedEvent(employee));
             return employee;
